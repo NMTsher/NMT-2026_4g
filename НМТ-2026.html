@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інформація НМТ-2025</title>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/sf-pro-display'); 
+
+        body {
+            font-family: 'SF Pro Display', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .header {
+            background-color: #ff9100; 
+            color: white;
+            padding: 20px 20px;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: #333;
+            padding: 12px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav-item {
+            margin: 0 25px;
+        }
+        .nav-item a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            display: block;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .nav-item a:hover {
+            background-color: #666;
+            transform: translateY(-2px);
+        }
+        .main-content {
+            padding: 40px;
+            text-align: center;
+            background-color: white;
+            margin: 30px auto;
+            max-width: 800px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            min-height: 200px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .content-placeholder {
+            font-size: 1.2em;
+            color: black;
+        }
+        .content-active {
+            text-align: left;
+            font-size: 1.1em;
+            line-height: 1.6;
+            font-weight: bold; 
+        }
+        .content-active p, .content-active ul, .content-active li { /* Убедимся, что P, UL и LI тоже жирные */
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .content-active ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        
+        @media (max-width: 768px) { 
+            .navbar {
+                flex-direction: column; 
+                padding: 5px 0;
+            }
+            .nav-item {
+                margin: 5px 0; 
+                width: 100%; 
+            }
+            .nav-item a {
+                padding: 12px 0; 
+                text-align: center; 
+                font-size: 1em;
+            }
+            .header h1 {
+                font-size: 1.8em; 
+            }
+            .main-content {
+                padding: 20px; 
+                margin: 20px auto;
+            }
+            .content-active {
+                font-size: 1.15em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Інформація про НМТ-2026</h1>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-item">
+            <a href="#" onclick="showContent('info1', event)">Загальна інформація</a>
+        </div>
+        <div class="nav-item">
+            <a href="#" onclick="showContent('info2', event)">Дата складання</a>
+        </div>
+        <div class="nav-item">
+            <a href="#" onclick="showContent('info3', event)">Результати НМТ-2026</a>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <p class="content-placeholder">Натисніть на пункти меню вище, щоб побачити інформацію.</p>
+    </div>
+
+    <script>
+        function showContent(id, event) {
+            event.preventDefault(); 
+
+            const mainContentDiv = document.getElementById('mainContent');
+            let contentHTML = '';
+
+            
+            const placeholder = mainContentDiv.querySelector('.content-placeholder');
+            if (placeholder) {
+                placeholder.remove();
+            }
+
+            
+            mainContentDiv.classList.add('content-active');
+
+            if (id === 'info1') {
+                contentHTML = `
+                    <p>Предмети, які ви складаєте:</p>
+                    <ul>
+                        <li>Українська мова</li>
+                        <li>Математика</li>
+                        <li>Історія України</li>
+                <li>Російська мова</li>
+                    </ul>
+                `;
+            } else if (id === 'info2') {
+                contentHTML = `
+                    <p><center>Ваша дата складання НМТ з'явиться 1 травня 2026</center></p>
+                `;
+            } else if (id === 'info3') {
+                contentHTML = `
+                    <p>Результати НМТ-2026 відсутні</p>
+                
+                
+                `;
+            }
+            
+            mainContentDiv.innerHTML = contentHTML;
+        }
+    </script>
+
+</body>
+</html>
